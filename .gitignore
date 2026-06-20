@@ -1,0 +1,4 @@
+# dependencies
+asset-finder-mcp/node_modules
+asset-finder-mcp/dist
+asset-manager-extension/node_modules

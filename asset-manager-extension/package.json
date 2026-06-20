@@ -1,0 +1,183 @@
+{
+  "name": "asset-manager",
+  "displayName": "Asset Manager",
+  "description": "Check, reuse and manage image/icon assets in React and TypeScript projects.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "assets",
+    "icons",
+    "images",
+    "react",
+    "typescript",
+    "figma",
+    "asset-manager"
+  ],
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:assetManager.checkAssetExists",
+    "onCommand:assetManager.addAssetToProject",
+    "onCommand:assetManager.findSimilarAssets",
+    "onCommand:assetManager.openAssetChat",
+    "onCommand:assetManager.copyImportPath",
+    "onCommand:assetManager.openAssetLocation",
+    "onCommand:assetManager.configureAssetFolders"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "assetManager.checkAssetExists",
+        "title": "Check Asset Exists",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.addAssetToProject",
+        "title": "Add Asset To Project",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.findSimilarAssets",
+        "title": "Find Similar Assets",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.openAssetChat",
+        "title": "Open Asset Chat",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.copyImportPath",
+        "title": "Copy Import Path",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.openAssetLocation",
+        "title": "Open Asset Location",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.rebuildIndex",
+        "title": "Rebuild Asset Index",
+        "category": "Asset Manager"
+      },
+      {
+        "command": "assetManager.configureAssetFolders",
+        "title": "Configure Asset Folders",
+        "category": "Asset Manager"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "assetManager.checkAssetExists",
+          "when": "resourceExtname =~ /\\.(svg|png|jpg|jpeg|webp)$/i",
+          "group": "assetManager@1"
+        },
+        {
+          "command": "assetManager.addAssetToProject",
+          "when": "resourceExtname =~ /\\.(svg|png|jpg|jpeg|webp)$/i",
+          "group": "assetManager@2"
+        },
+        {
+          "command": "assetManager.findSimilarAssets",
+          "when": "resourceExtname =~ /\\.(svg|png|jpg|jpeg|webp)$/i",
+          "group": "assetManager@3"
+        },
+        {
+          "command": "assetManager.copyImportPath",
+          "when": "resourceExtname =~ /\\.(svg|png|jpg|jpeg|webp)$/i",
+          "group": "assetManager@4"
+        },
+        {
+          "command": "assetManager.openAssetLocation",
+          "when": "resourceExtname =~ /\\.(svg|png|jpg|jpeg|webp)$/i",
+          "group": "assetManager@5"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "assetManager.rebuildIndex",
+          "when": "view == assetManager.assets",
+          "group": "navigation"
+        },
+        {
+          "command": "assetManager.configureAssetFolders",
+          "when": "view == assetManager.assets",
+          "group": "navigation"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "assetManager",
+          "title": "Asset Manager",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "assetManager": [
+        {
+          "id": "assetManager.assets",
+          "name": "Assets"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Asset Manager",
+      "properties": {
+        "assetManager.similarityThreshold": {
+          "type": "number",
+          "default": 0.9,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Similarity threshold used to treat assets as duplicates."
+        },
+        "assetManager.maxMatches": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "description": "Maximum number of similar assets to show."
+        },
+        "assetManager.assetFolders": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Workspace-relative folders that Asset Manager scans. When empty, .asset-manager/config.json is used."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "vitest run",
+    "test:asset-regression": "npm run compile && node scripts/asset-regression.cjs",
+    "package": "npm run compile"
+  },
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "fuse.js": "^7.1.0",
+    "sharp": "^0.34.2",
+    "svgson": "^5.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.31",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
